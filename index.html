@@ -45,16 +45,9 @@
       <div class="hero-content">
         <h1>Flavor Intelligence Group</h1>
         <p class="hero-tagline">Intelligent flavor. Powered by data.</p>
-        <p class="hero-lede">
-          FIG is building the next generation of flavor research and
-          discovery tools to advance food innovation and education. Based
-          on unique analytical chemistry, sensory science and data
-          capabilities, FIG is developing the first U.S. academic platform
-          for flavor digitization.
-        </p>
         <div class="hero-actions">
           <a class="button button-primary" href="research.html">See our research</a>
-          <a class="button button-ghost" href="mailto:lparavisini2@unl.edu">Get in touch</a>
+          <button type="button" class="button button-ghost" onclick="copyEmail(this)">Get in touch</button>
         </div>
       </div>
     </div>
@@ -85,7 +78,7 @@
         <div class="news-track">
           <div class="news-item">
             <img src="Images/xevoG3.png" alt="">
-            <p>New Waters Xevo G3 QTof installed in the FIG lab in October 2026</p>
+            <p>New Waters Xevo G3 QTof installed in the FIG lab</p>
           </div>
           <div class="news-item">
             <img src="Images/grad-hat.png" alt="">
@@ -131,7 +124,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="footer-title">&copy; 2026 Flavor Intelligence Group, Department of Food Science and Technology, University of Nebraska-Lincoln</p>
-    <p class="footer-title">Contact: <a href="mailto:lparavisini2@unl.edu">lparavisini2@unl.edu</a></p>
+    <p class="footer-title">Contact: <button type="button" class="button button-ghost" onclick="copyEmail(this)">Copy email</button></p>
   </div>
 </footer>
 <script>
@@ -159,6 +152,22 @@ document.addEventListener("DOMContentLoaded", function () {
     update();
   });
 });
-</script>x
+</script>
+<script>
+function copyEmail(button) {
+  var email = "lparavisini2@unl.edu";
+  var original = button.textContent;
+
+  navigator.clipboard.writeText(email).then(function () {
+    button.textContent = "Email copied!";
+  }).catch(function () {
+    button.textContent = email;
+  });
+
+  setTimeout(function () {
+    button.textContent = original;
+  }, 2500);
+}
+</script>
 </body>
 </html>

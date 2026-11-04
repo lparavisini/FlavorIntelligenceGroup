@@ -66,7 +66,7 @@ p {
   margin: 0 0 var(--space-2);
   max-width: 62ch;
   color: var(--color-text);
-  text-align: justify;
+  text-align: left;
 }
 
 a { color: inherit; }
@@ -879,4 +879,13 @@ button:focus-visible {
     font-size: 1.1rem;
     text-align: left;
   }
+}
+button.button-ghost {
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.button-ghost:hover {
+  background: var(--color-bg-alt);
 }
