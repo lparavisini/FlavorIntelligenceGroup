@@ -1,33 +1,53 @@
+"""Sort the paper list by year, preserving patents and the four-paper preview."""
+
 import re
+from pathlib import Path
 
-# 1. Read the file
-with open('publications.html') as f:
-    content = f.read()
+PUBLICATIONS_PATH = Path(__file__).with_name("publications.html")
+UTILS_PATH = Path(__file__).with_name("utils.js")
 
-# 2. Find the <ul class="pub-list"> section — this captures everything
-#    between the opening and closing tags
-match = re.search(r'(<ul class="pub-list">\n)(.*?)(\n\s*</ul>)', content, re.DOTALL)
-ul_open, body, ul_close = match.group(1), match.group(2), match.group(3)
 
-# 3. Split that section into a list of individual <li>...</li> blocks
-entries = re.findall(r'(\s*<li class="pub-entry">.*?</li>)', body, re.DOTALL)
+def publication_year(entry):
+    """Read the year from metadata, rather than DOI or title numbers."""
+    metadata = re.search(r'<p class="pub-meta">(.*?)</p>', entry, re.DOTALL)
+    year = re.search(r"·\s*((?:19|20)\d{2})", metadata.group(1) if metadata else "")
+    return int(year.group(1)) if year else 0
 
-# 4. A function that pulls the year out of one entry's text
-#    (looks for a 4-digit number starting with 19 or 20)
-def get_year(entry):
-    years = re.findall(r'\b(?:19|20)\d{2}\b', entry)
-    return int(years[-1]) if years else 0
 
-# 5. Sort the entries by year, newest first
-#    reverse=True means descending order
-entries_sorted = sorted(entries, key=get_year, reverse=True)
+def main():
+    content = PUBLICATIONS_PATH.read_text()
+    listing = re.search(
+        r'(<ul class="pub-list" id="paper-list">)(.*?)(</ul>)',
+        content,
+        re.DOTALL,
+    )
+    if not listing:
+        raise SystemExit("Could not find the paper-list element; no changes made.")
 
-# 6. Rebuild the file: same opening/closing, but reordered entries in between
-new_body = '\n'.join(entries_sorted)
-new_content = content[:match.start()] + ul_open + new_body + ul_close + content[match.end():]
+    entries = re.findall(
+        r'<li class="pub-entry"(?: hidden(?:="")?)?>.*?</li>',
+        listing.group(2),
+        re.DOTALL,
+    )
+    if not entries:
+        raise SystemExit("No papers found; no changes made.")
 
-# 7. Save it
-with open('publications.html', 'w') as f:
-    f.write(new_content)
+    count = re.search(r"const RECENT_PAPER_COUNT = (\d+);", UTILS_PATH.read_text())
+    if not count:
+        raise SystemExit("Could not read RECENT_PAPER_COUNT; no changes made.")
 
-print(f"Reordered {len(entries_sorted)} entries, most recent first.")
+    entries.sort(key=publication_year, reverse=True)
+    for index, entry in enumerate(entries):
+        entry = re.sub(r' hidden(?:="")?', "", entry, count=1)
+        if index >= int(count.group(1)):
+            entry = entry.replace('<li class="pub-entry">', '<li class="pub-entry" hidden>', 1)
+        entries[index] = entry
+
+    body = "\n            " + "\n\n            ".join(entries) + "\n          "
+    updated = content[:listing.start(2)] + body + content[listing.end(2):]
+    PUBLICATIONS_PATH.write_text(updated)
+    print(f"Sorted {len(entries)} papers by year. Run Prettier to format the HTML.")
+
+
+if __name__ == "__main__":
+    main()
