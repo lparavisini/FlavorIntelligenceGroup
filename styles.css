@@ -410,7 +410,7 @@ button:focus-visible {
   align-items: center;
 }
 
-.research-row.reverse .research-text {
+.research-row .research-text {
   order: 2;
 }
 
@@ -429,7 +429,7 @@ button:focus-visible {
     grid-template-columns: 1fr;
     gap: var(--space-3);
   }
-  .research-row.reverse .research-text {
+  .research-row .research-text {
     order: 0;
   }
 }
@@ -723,14 +723,24 @@ button:focus-visible {
   gap: var(--space-6);
 }
 
-.people-visual {
-  flex: 0 0 240px;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
+.portrait {
+  flex: 0 0 auto;
+  width: 240px;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--color-bg-alt);
 }
 
-.people-visual img {
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   object-position: center top;
+}
+.people-inner h1 {
+  font-size: 1.5rem;
+  font-weight: 500;
 }
 
 .people-role {
@@ -761,8 +771,7 @@ button:focus-visible {
 }
 
 @media (max-width: 900px) {
-  .people-visual {
-    flex-basis: auto;
+  .portrait {
     width: 160px;
     align-self: flex-start;
   }
@@ -1174,4 +1183,331 @@ button.button-ghost:hover {
   .flip-panel-inner {
     transition: none;
   }
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 240px);
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.student h3 { margin: var(--space-2) 0 0.2em; }
+.student-role { color: var(--color-text-muted); margin: 0; }
+.student-focus { font-size: 0.9rem; color: var(--color-text-muted); margin: 0; }
+
+@media (max-width: 900px) {
+  .student-grid { grid-template-columns: repeat(auto-fill, 160px); }
+}
+.research-text details {
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-2) 0;
+}
+
+.research-text summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  list-style: none;
+}
+
+.research-text summary::-webkit-details-marker {
+  display: none;
+}
+
+.research-text summary h2 {
+  margin: 0;
+}
+
+.research-text summary::after {
+  content: "+";
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+.research-text details[open] summary::after {
+  content: "–";
+}
+
+.research-text details[open] summary {
+  margin-bottom: var(--space-2);
+}
+
+/* =========================================================
+   PEOPLE PAGE — Editorial layout
+   ========================================================= */
+
+/* Principal Investigator */
+
+.people-page .people-hero {
+  padding: 4rem 0;
+}
+
+.people-page .people-inner {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.people-page .portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+
+.people-page .portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.people-page .pi-portrait {
+  max-width: 250px;
+}
+
+.people-page .hero-content {
+  max-width: 720px;
+}
+
+.people-page .people-eyebrow {
+  color: var(--color-red);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.75rem;
+}
+
+.people-page .people-inner h1 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+}
+
+.people-page .people-role {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0 0 0.35rem;
+}
+
+.people-page .people-affiliation {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.people-page .people-accent {
+  width: 40px;
+  height: 2px;
+  background: var(--color-red);
+  margin: 1.5rem 0;
+}
+
+.people-page .people-bio p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  max-width: 65ch;
+  margin-bottom: 1rem;
+}
+
+.people-page .people-link {
+  color: var(--color-red);
+  border-bottom: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.people-page .people-link:hover {
+  border-bottom-color: var(--color-red);
+}
+
+
+/* Graduate students */
+
+.people-page .people-students {
+  background: var(--color-bg-alt);
+  padding: 3rem 0 3.5rem;
+}
+
+.people-page .people-students h2 {
+  margin-bottom: 2rem;
+  letter-spacing: -0.025em;
+}
+
+.people-page .student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 230px));
+  gap: 2.5rem;
+  margin-top: 0;
+  align-items: start;
+}
+
+.people-page .student {
+  min-width: 0;
+}
+
+.people-page .student .portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.people-page .student h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1rem 0 0.3rem;
+}
+
+.people-page .student-role {
+  color: var(--color-red);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0 0 0.75rem;
+}
+
+.people-page .student-focus {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  margin: 0 0 0.25rem;
+}
+
+.people-page .student-university {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+
+/* Join us */
+
+.people-page .people-join {
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.people-page .people-join-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.people-page .people-join-content {
+  max-width: 650px;
+}
+
+.people-page .people-join-content h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.75rem;
+}
+
+.people-page .people-join-content p:not(.people-eyebrow) {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.people-page .people-join-button {
+  flex-shrink: 0;
+  background: var(--color-red);
+  color: #ffffff;
+  border: 1px solid var(--color-red);
+  border-radius: 4px;
+  padding: 0.85rem 1.4rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.people-page .people-join-button:hover {
+  background: #a80000;
+  border-color: #a80000;
+}
+
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+  .people-page .people-inner {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .people-page .people-join-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  .people-page .people-hero {
+    padding: 2rem 0 2.5rem;
+  }
+
+  .people-page .people-inner {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .people-page .pi-portrait {
+    width: 220px;
+    max-width: 100%;
+  }
+
+  .people-page .people-inner h1 {
+    font-size: 1.8rem;
+  }
+
+  .people-page .people-students {
+    padding: 2.5rem 0;
+  }
+
+  .people-page .student-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .people-page .student h3 {
+    font-size: 1rem;
+  }
+
+  .people-page .people-join {
+    padding: 2.5rem 0;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  .people-page .student-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .people-page .student {
+    max-width: 230px;
+  }
+
 }
